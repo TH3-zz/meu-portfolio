@@ -1,0 +1,529 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E VARIÁVEIS
+   ========================================================================== */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --primary-color: #007acc;
+    --secondary-color: #f4f4f9;
+    --card-bg: #ffffff;
+    --border-color: #dddddd;
+}
+
+body.dark-theme {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --primary-color: #3792cb;
+    --secondary-color: #1e1e1e;
+    --card-bg: #1d1d1d;
+    --border-color: #262626; /* Deixa as linhas do modo escuro bem discretas */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    /* NOVO: Linhas quadriculadas sutis para o Modo Claro */
+    background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: 24px 24px;
+    
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s, background-image 0.3s;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO E MENU DE NAVEGAÇÃO FIXO
+   ========================================================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--secondary-color);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+#theme-toggle {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+#theme-toggle:hover {
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   3. SEÇÕES DE CONTEÚDO
+   ========================================================================== */
+main {
+    max-width: 800px;
+    margin: 100px auto 40px auto; /* Aumentamos para isolar do menu */
+    padding: 0 2rem;
+}
+
+.section-content {
+    padding: 5rem 0 3rem 0; /* Espaço seguro para navegação por âncoras */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.section-content p {
+    margin-bottom: 1rem;
+}
+
+.section-content ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.section-content li {
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   4. PORTFÓLIO (GRID DE PROJETOS CORRIGIDO)
+   ========================================================================== */
+.project-card {
+    display: block;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: 12px; /* Alinhado com o padrão do site */
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 16px rgba(0, 122, 204, 0.15);
+}
+
+/* ==========================================================================
+   5. FORMULÁRIO DE CONTATO
+   ========================================================================== */
+#contact-form {
+    background-color: var(--secondary-color);
+    padding: 2.5rem 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-top: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+#contact-form {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem 2rem;
+    border-radius: 12px; /* Alinhado com o padrão do site */
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    
+}
+
+/* ==========================================================================
+   6. RODAPÉ (FOOTER)
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--secondary-color);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   7. BLOCO DE OBJETIVOS (NOVO)
+   ========================================================================== */
+.objetivos-container {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: 12px; /* Cantos arredondados iguais à caixa de estudos */
+    margin-top: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.objetivos-list {
+    list-style: none !important; /* Remove as bolinhas padrão do HTML */
+    margin-left: 0 !important; /* Alinha os tópicos à esquerda */
+}
+
+.objetivos-list li {
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+}
+
+.objetivos-list li:last-child {
+    margin-bottom: 0; /* Remove a margem do último item */
+}
+
+/* ==========================================================================
+   8. BOTÃO DE DOWNLOAD DO CURRÍCULO (NOVO)
+   ========================================================================== */
+.download-container {
+    margin: 1.5rem 0 2rem 0;
+}
+
+.download-btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #ffffff !important; /* Força o texto a ficar branco independente do tema */
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px; /* Deixa o botão com formato de pílula moderno */
+    box-shadow: 0 4px 6px rgba(0, 122, 204, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.download-btn:hover {
+    transform: translateY(-2px); /* Efeito de flutuar levemente */
+    box-shadow: 0 6px 12px rgba(0, 122, 204, 0.3);
+    opacity: 0.95;
+}
+
+.download-btn:active {
+    transform: translateY(0); /* Volta ao normal se clicado */
+}
+
+/* ==========================================================================
+   9. CAIXA "O QUE ESTOU ESTUDANDO" (ESTILO NOTION/CODE)
+   ========================================================================== */
+.estudos-container {
+    margin-top: 2.5rem;
+}
+
+.estudos-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.2rem;
+}
+
+.estudos-header h3 {
+    font-size: 1.3rem;
+    color: var(--text-color) !important; /* Mantém a cor do tema atual */
+    margin-bottom: 0 !important;
+}
+
+.estudos-subtitle {
+    font-size: 0.95rem;
+    color: #888888;
+    margin-bottom: 1rem;
+}
+
+/* A caixa preta arredondada (Sempre escura para destacar) */
+.estudos-box {
+    background-color: #0d1117; /* Fundo escuro estilo GitHub/Notion */
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative; /* Necessário para posicionar o botão de copiar */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Ícone de copiar no canto superior direito */
+.copy-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #8b949e;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.copy-icon:hover {
+    color: #ffffff;
+}
+
+/* Lista de tecnologias dentro da caixa */
+.estudos-list {
+    list-style: none !important;
+    margin-left: 0 !important;
+    padding: 0;
+}
+
+.estudos-list li {
+    color: #c9d1d9; /* Cor de texto clara para contraste no fundo escuro */
+    font-family: 'Courier New', Courier, monospace; /* Fonte estilo código */
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+}
+
+.estudos-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   10. CAIXA DE FORMAÇÃO ACADÊMICA (NOVO)
+   ========================================================================== */
+.formacao-box {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    border-radius: 12px; /* Cantos arredondados idênticos aos outros blocos */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    margin-bottom: 2rem;
+}
+
+.formacao-list {
+    list-style: none !important; /* Remove as bolinhas para um visual mais limpo */
+    margin-left: 0 !important;
+    padding: 0;
+}
+
+.formacao-list li {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    position: relative;
+    padding-left: 1.5rem; /* Abre espaço para o marcador personalizado */
+}
+
+.formacao-list li:last-child {
+    margin-bottom: 0; /* Remove a margem do último item */
+}
+
+/* Adiciona um marcador azul ou personalizado antes de cada item */
+.formacao-list li::before {
+    content: "•";
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -4px;
+}
+
+/* ==========================================================================
+   11. ESTILIZAÇÃO DO BOTÃO DE ENVIAR MENSAGEM (FORÇADO)
+   ========================================================================== */
+#contact-form button {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important; /* Força o texto a ficar branco */
+    border: none !important;
+    padding: 0.8rem 2rem !important;
+    font-size: 1rem !important;
+    font-weight: bold !important;
+    border-radius: 50px !important; /* Formato pílula igual ao do currículo */
+    cursor: pointer !important; /* Mãozinha ao passar o mouse */
+    display: block !important;
+    margin: 1.5rem auto 0 auto !important; /* Centraliza o botão */
+    width: auto !important;
+    min-width: 200px !important;
+    box-shadow: 0 4px 6px rgba(0, 122, 204, 0.15) !important;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s !important;
+}
+
+/* Efeito ao passar o mouse por cima */
+#contact-form button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 12px rgba(0, 122, 204, 0.25) !important;
+    opacity: 0.95 !important;
+}
+
+/* Efeito ao clicar */
+#contact-form button:active {
+    transform: translateY(0) !important;
+}
+
+/* ==========================================================================
+   12. ELEMENTOS DE PROGRAMADOR (STATUS, TAGS E EFEITOS)
+   ========================================================================== */
+
+/* Ideia 3: Status System Pulsante no Topo */
+.status-system {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background-color: rgba(0, 122, 204, 0.08);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #238636; /* Verde de sucesso do GitHub */
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulsar 2s infinite; /* Faz a bolinha pulsar */
+}
+
+.status-text {
+    color: var(--text-color);
+}
+
+/* Animação para a bolinha verde pulsar suavemente */
+@keyframes pulsar {
+    0% {
+        box-shadow: 0 0 0 0 rgba(35, 134, 54, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(35, 134, 54, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(35, 134, 54, 0);
+    }
+}
+
+/* Ideia 1: Destaque de Tags de Código nas Tecnologias */
+.estudos-list li {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: inline-block; /* Faz as tags ficarem em blocos de linha */
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem !important;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.estudos-list li:hover {
+    background-color: rgba(0, 122, 204, 0.2);
+    transform: scale(1.03);
+    color: #ffffff;
+}
+
+/* Responsividade rápida para telas pequenas (Celular) */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+        text-align: center;
+    }
+    .nav-links {
+        gap: 0.8rem;
+    }
+    .status-system {
+        margin: 0.2rem 0;
+    }
+}
+/* ==========================================================================
+   13. CURSOR DO EFEITO DE DIGITAÇÃO
+   ========================================================================== */
+.cursor-terminal {
+    font-weight: bold;
+    color: var(--primary-color);
+    animation: pisca-cursor 0.8s infinite;
+}
+
+@keyframes pisca-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ==========================================================================
+   14. ESTILO DO PERFIL DE APRESENTAÇÃO (NOME E CARGO)
+   ========================================================================== */
+.perfil-apresentacao {
+    margin-bottom: 1.5rem;
+}
+
+.perfil-apresentacao h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-color);
+    line-height: 1.2;
+}
+
+.cargo-tag {
+    display: inline-block;
+    color: var(--primary-color) !important;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 0.3rem;
+    margin-bottom: 0 !important;
+}

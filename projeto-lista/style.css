@@ -1,0 +1,151 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+    background-image: radial-gradient(#dddddd 1px, transparent 1px);
+    background-size: 24px 24px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.todo-card {
+    background-color: #f4f4f9;
+    border: 1px solid #dddddd;
+    max-width: 420px;
+    width: 100%;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-header h1 {
+    font-size: 1.1rem;
+    font-family: 'Courier New', Courier, monospace;
+    color: #333;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #007acc;
+    border-radius: 50%;
+}
+
+/* Área do Campo de Texto */
+.input-box {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.input-box input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    background-color: #ffffff;
+}
+
+.input-box input:focus {
+    border-color: #007acc;
+}
+
+.input-box button {
+    background-color: #007acc;
+    color: white;
+    border: none;
+    padding: 0 1.2rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.input-box button:hover {
+    opacity: 0.9;
+}
+
+/* Lista de Itens */
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+    max-height: 250px;
+    overflow-y: auto; /* Adiciona barra de rolagem se a lista crescer muito */
+}
+
+.task-item {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.task-item:hover {
+    transform: translateX(3px);
+}
+
+/* Classe quando a tarefa for concluída */
+.task-item.completed {
+    background-color: #e8f4fd;
+    border-color: #b3d7f2;
+}
+
+.task-item.completed span {
+    text-decoration: line-through;
+    color: #888888;
+}
+
+.task-text {
+    cursor: pointer;
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+/* Botão de Deletar (Lixeira) */
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ff4757;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0 0.2rem;
+    transition: transform 0.2s;
+}
+
+.delete-btn:hover {
+    transform: scale(1.2);
+}
+
+/* Rodapé da Lista */
+.list-footer {
+    border-top: 1px solid #dddddd;
+    padding-top: 1rem;
+    font-size: 0.85rem;
+    color: #666666;
+    text-align: right;
+    font-family: 'Courier New', Courier, monospace;
+}

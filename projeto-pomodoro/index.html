@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro DevTimer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="pomodoro-card">
+        <header class="card-header">
+            <span class="status-dot"></span>
+            <h1>FocoDev // Pomodoro</h1>
+        </header>
+
+        <!-- Indicador do Modo Atual -->
+        <div class="mode-indicator">
+            <span id="mode-text">Foco Ativo</span>
+        </div>
+
+        <!-- Exibição do Timer -->
+        <div class="timer-display">
+            <span id="minutes">25</span>:<span id="seconds">00</span>
+        </div>
+
+        <!-- Botões de Controle -->
+        <div class="controls-row">
+            <button id="start-btn">Iniciar</button>
+            <button id="pause-btn" class="secondary-btn">Pausar</button>
+            <button id="reset-btn" class="secondary-btn">Resetar</button>
+        </div>
+
+        <!-- Bloco Informativo Técnico (Estilo Bloco de Notas) -->
+        <div class="info-box">
+            <h3>📌 Regras do Ciclo:</h3>
+            <ul>
+                <li>💻 <strong>Foco:</strong> 25 minutos de programação total.</li>
+                <li>☕ <strong>Pausa:</strong> 5 minutos para descansar a mente.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

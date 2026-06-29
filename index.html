@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio Pessoal</title>
+    <!-- Vinculando o arquivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho com Menu de Navegação Global -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Meu Portfólio</div>
+            <!-- NOVO: Indicador de Status do Sistema -->
+             <div class="status-system">
+                <span class="status-dot"></span>
+                <span class="status-text">System: Online</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#sobre">Sobre mim</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <!-- Botão para alternar tema (requisito extra sugerido) -->
+            <button id="theme-toggle">Alternar Tema</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Seção 1: Sobre mim -->
+        <section id="sobre" class="section-content">
+            <!-- Título com efeito de digitação -->
+            <h2><span id="typing-text"></span><span class="cursor-terminal">|</span></h2>
+            
+            <!-- NOVO: Seu Nome de Destaque e Cargo Profissional -->
+            <div class="perfil-apresentacao">
+                <h1>Thallison Ivan</h1>
+                <p class="cargo-tag">Desenvolvedor Front-End em Formação</p>
+            </div>
+
+            <p>Eu sou Estudante de Análise e Desenvolvimento de Sistemas, apaixonado por tecnologia e desenvolvimento de software.
+                 Atualmente venho me dedicando ao desenvolvimento web, estudando HTML, CSS, JavaScript, Python e Git. 
+                 Busco minha primeira oportunidade na área para aplicar meus conhecimentos em projetos reais, 
+                 aprender com profissionais experientes e crescer como desenvolvedor.</p>
+            <p> Nos meus momentos livres gosto de praticar atividade física e jogar videogame, atividades que ajudam a manter o equilíbrio entre estudos e lazer.</p>
+
+            <!-- NOVO: Botão para Baixar o Currículo -->
+            <div class="download-container">
+                <a href="./curriculo-thallison.pdf" download="Curriculo_Thallison_Ivan.pdf" class="download-btn">
+                    📥 Baixar Currículo (PDF)
+                </a>
+            </div>
+
+            <!-- Bloco de Objetivos -->
+            <div class="objetivos-container">
+                <h3>Meus Objetivos</h3>
+                <ul class="objetivos-list">
+                    <li>🎯 Conquistar a primeira vaga como Desenvolvedor Web Trainee ou Estagiário.</li>
+                    <li>💻 Aplicar meus conhecimentos em lógica de programação, HTML, CSS e linguagens de backend.</li>
+                    <li>🚀 Colaborar em projetos reais para acelerar meu aprendizado prático e evolução técnica.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Seção 2: Formação -->
+        <section id="formacao" class="section-content">
+            <h2>Formação Acadêmica e Cursos</h2>
+
+            <!-- Caixa de Formação combinando com o resto do site -->
+            <div class="formacao-box">
+                <ul class="formacao-list">
+                    <li><strong>Curso Atual:</strong> Análise e Desenvolvimento de Sistemas no Centro Universitário
+                        Internacional Uninter
+                        3º semestre | Previsão de conclusão: Fevereiro/2028 .</li>
+                    <li><strong>Idiomas:</strong> Português e Inglês (intermediário).</li>
+                    <li><strong>Outros Cursos:</strong> Curso Online de Java e Inglês.</li>
+                </ul>
+            </div>
+
+            <!-- Bloco: O que estou estudando (Estilo Caixa de Código) que já criamos -->
+            <div class="estudos-container">
+                <div class="estudos-header">
+                    <span class="estudos-icon">📚</span>
+                    <h3>O que estou estudando</h3>
+                </div>
+
+                <div class="estudos-box">
+                    <!-- Ícone simulando o botão de copiar no canto direito -->
+                    <span class="copy-icon">📋</span>
+
+                    <ul class="estudos-list">
+                        <li>✓ HTML</li>
+                        <li>✓ CSS</li>
+                        <li>✓ JavaScript</li>
+                        <li>✓ Python</li>
+                        <li>✓ Java</li>
+                        <li>✓ Git e GitHub</li>
+                        <li>✓ Lógica de programação</li>
+                        <li>✓ Banco de Dados</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+                <!-- Seção 3: Portfólio -->
+        <section id="portfolio" class="section-content">
+            <h2>Meu Portfólio</h2>
+            <p>Confira abaixo alguns dos meus projetos realizados:</p>
+            <div class="projects-grid">
+                <!-- Links locais apontando direto para as pastas dos seus projetos -->
+                <a href="./projeto-clima/index.html" class="project-card">📂 Clima Agora // API</a>
+                <a href="./projeto-pomodoro/index.html" class="project-card">⏱️ FocoDev // Pomodoro</a>
+                <a href="./projeto-lista/index.html" class="project-card">📝 DevLista // Tarefas</a>
+            </div>
+        </section>
+
+
+        <!-- Seção 4: Contato -->
+        <section id="contato" class="section-content">
+            <h2>Contato</h2>
+            <!-- Formulário sem action para simular o envio via JavaScript -->
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" name="nome">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Mensagem:</label>
+                    <textarea id="mensagem" name="mensagem" rows="5"></textarea>
+                </div>
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Thallison Ivan da Costa Almeida. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Vinculando o arquivo JavaScript no final do body -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

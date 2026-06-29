@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevWeather - Previsão do Tempo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="weather-card">
+        <header class="card-header">
+            <span class="status-dot"></span>
+            <h1>Clima Agora // API</h1>
+        </header>
+
+        <!-- Campo de Busca -->
+        <div class="search-box">
+            <input type="text" id="city-input" placeholder="Digite o nome da cidade...">
+            <button id="search-btn">Buscar</button>
+        </div>
+
+        <!-- Bloco de Carregamento (Oculto por padrão) -->
+        <div id="loading" class="loading hidden">Buscando dados da API...</div>
+
+        <!-- Bloco de Erro (Oculto por padrão) -->
+        <div id="error-message" class="error-box hidden">
+            ⚠️ Cidade não encontrada. Verifique a grafia.
+        </div>
+
+        <!-- Exibição dos Resultados (Oculto por padrão até a busca) -->
+        <div id="weather-info" class="weather-info hidden">
+            <h2 id="city-name">São Paulo, BR</h2>
+            <!-- NOVO: Ícone dinâmico do Clima (Chuva, Sol, etc.) -->
+            <div class="weather-icon-box">
+                <img id="weather-icon" src="" alt="Condição do tempo">
+            </div>
+            <div class="temp-display">
+                <span id="temperature">24</span><span class="unit">°C</span>
+            </div>
+
+            <p id="weather-description">Céu limpo</p>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span class="detail-label">Umidade</span>
+                    <span id="humidity" class="detail-value">60%</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Vento</span>
+                    <span id="wind-speed" class="detail-value">12 km/h</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=2"></script>
+    
+</body>
+</html>

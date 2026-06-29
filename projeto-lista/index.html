@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevLista - Controle de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="todo-card">
+        <header class="card-header">
+            <span class="status-dot"></span>
+            <h1>DevLista // Tarefas</h1>
+        </header>
+
+        <!-- Campo de Entrada para Nova Tarefa -->
+        <div class="input-box">
+            <input type="text" id="task-input" placeholder="Adicionar nova tarefa de código...">
+            <button id="add-btn"> + </button>
+        </div>
+
+        <!-- Lista de Tarefas Dinâmica -->
+        <ul id="task-list" class="task-list">
+            <!-- Os itens serão injetados aqui pelo JavaScript -->
+        </ul>
+
+        <!-- Contador de Tarefas Pendentes -->
+        <div class="list-footer">
+            <span id="task-counter">Nenhuma tarefa pendente</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

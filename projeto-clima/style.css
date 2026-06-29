@@ -1,0 +1,173 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+    background-image: radial-gradient(#dddddd 1px, transparent 1px);
+    background-size: 24px 24px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.weather-card {
+    background-color: #f4f4f9;
+    border: 1px solid #dddddd;
+    max-width: 400px;
+    width: 100%;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-header h1 {
+    font-size: 1.1rem;
+    font-family: 'Courier New', Courier, monospace;
+    color: #333;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #007acc;
+    border-radius: 50%;
+}
+
+/* Caixa de Busca */
+.search-box {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    background-color: #ffffff;
+}
+
+.search-box input:focus {
+    border-color: #007acc;
+}
+
+.search-box button {
+    background-color: #007acc;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.2rem;
+    border-radius: 12px; /* Deixa o botão combinando com os inputs */
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.search-box button:hover {
+    opacity: 0.9;
+}
+
+/* Informações do Tempo */
+.weather-info {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+#city-name {
+    font-size: 1.5rem;
+    color: #333333;
+    margin-bottom: 0.5rem;
+}
+
+.temp-display {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #007acc;
+    line-height: 1;
+    margin-bottom: 0.2rem;
+}
+
+#weather-description {
+    font-size: 1.1rem;
+    color: #666666;
+    text-transform: capitalize;
+    margin-bottom: 1.5rem;
+}
+
+/* Grid de Detalhes Adicionais */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.detail-item {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    padding: 1rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.detail-label {
+    font-size: 0.85rem;
+    color: #888888;
+    margin-bottom: 0.2rem;
+}
+
+.detail-value {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #333333;
+}
+
+/* Classes Auxiliares de Controle */
+.hidden {
+    display: none !important;
+}
+
+.loading {
+    text-align: center;
+    color: #666666;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.error-box {
+    background-color: #ffebe9;
+    color: #ff3333;
+    border: 1px solid #ffcccc;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+/* Estilo para o ícone do clima */
+.weather-icon-box {
+    margin: 0.5rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+#weather-icon {
+    width: 80px;
+    height: 80px;
+}

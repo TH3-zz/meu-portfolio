@@ -32,7 +32,7 @@ html {
 
 body {
     background-color: var(--bg-color);
-    /* NOVO: Linhas quadriculadas sutis para o Modo Claro */
+    /* Linhas quadriculadas sutis para o Modo Claro */
     background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
     background-size: 24px 24px;
     
@@ -106,7 +106,7 @@ header {
    ========================================================================== */
 main {
     max-width: 800px;
-    margin: 100px auto 40px auto; /* Aumentamos para isolar do menu */
+    margin: 100px auto 40px auto; /*para isolar do menu */
     padding: 0 2rem;
 }
 
